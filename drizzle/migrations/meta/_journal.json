@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798556142518,
+      "tag": "0000_create_project_365_world",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798556238791,
+      "tag": "0001_protect_world_photo_storage",
+      "breakpoints": true
+    }
+  ]
+}
