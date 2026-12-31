@@ -15,6 +15,13 @@
       "when": 1798556238791,
       "tag": "0001_protect_world_photo_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798702339239,
+      "tag": "0002_add_plans_and_evidence",
+      "breakpoints": true
     }
   ]
 }

@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      evidence_items: {
+        Row: {
+          created_at: string
+          evidence_date: string
+          file_name: string
+          file_path: string
+          id: string
+          journal_entry_id: string | null
+          mime_type: string
+          note: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          evidence_date?: string
+          file_name: string
+          file_path: string
+          id?: string
+          journal_entry_id?: string | null
+          mime_type: string
+          note?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          evidence_date?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          journal_entry_id?: string | null
+          mime_type?: string
+          note?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_items_journal_entry_id_fkey"
+            columns: ["journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_items_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       habit_logs: {
         Row: {
           created_at: string
@@ -296,6 +351,48 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "milestones_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      monthly_plans: {
+        Row: {
+          created_at: string
+          focus: string
+          goals: string[]
+          id: string
+          plan_month: string
+          reminders_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          focus?: string
+          goals?: string[]
+          id?: string
+          plan_month: string
+          reminders_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          focus?: string
+          goals?: string[]
+          id?: string
+          plan_month?: string
+          reminders_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monthly_plans_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
